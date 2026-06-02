@@ -1,0 +1,81 @@
+================================================================================
+              QUICK FIX: 6-Digit Roll Number Showing as 4 Digits
+================================================================================
+
+PROBLEM: You're seeing 4 digits instead of 6 because scanner is loading the
+         WRONG template (aptitude.json which doesn't have roll_grid_rows)
+
+SOLUTION: Load the correct 6-digit template!
+
+================================================================================
+                            STEP-BY-STEP FIX
+================================================================================
+
+1. Open Smart Scan OMR Scanner
+
+2. Click "Load Template" button (or File menu > Load Template)
+
+3. Navigate to: exam_templates folder
+
+4. Select: NEET_6digit.json
+   (I just created this for you - it has roll_grid_rows: 6!)
+
+5. Click "Open"
+
+6. You should see in status bar: "Template loaded: NEET-TEST"
+
+7. Now scan your test sheet - it will detect ALL 6 DIGITS!
+
+================================================================================
+                              VERIFICATION
+================================================================================
+
+After loading the template, check:
+- Status bar shows: "Template loaded: NEET-TEST"
+- Total questions should be: 180
+- Roll grid should be: 6 rows x 10 columns
+
+If you see "4 rows" anywhere, you loaded the wrong template!
+
+================================================================================
+                          AVAILABLE TEMPLATES
+================================================================================
+
+6-DIGIT TEMPLATES (USE THESE FOR 6-DIGIT ROLL NUMBERS):
+[✓] exam_templates/NEET_6digit.json       (6 rows, 180 questions)
+[✓] NEET DESIGN OMR.json                  (6 rows, 180 questions)
+[✓] NEET REG CONF.json                    (6 rows, 180 questions)
+
+4-DIGIT TEMPLATES (DON'T USE THESE):
+[X] exam_templates/aptitude.json          (missing roll_grid_rows)
+[X] SUPER.json                            (4 rows, 160 questions)
+
+================================================================================
+                            WHY THIS HAPPENED
+================================================================================
+
+The scanner has an "auto-load" feature that loads the last used template.
+It was loading "aptitude.json" which:
+  - Was created before we added roll grid configuration
+  - Doesn't have the "roll_grid_rows" field
+  - Causes scanner to default to 4 digits
+
+Once you load NEET_6digit.json, the scanner will remember it!
+
+================================================================================
+                               STILL STUCK?
+================================================================================
+
+If still seeing 4 digits after loading NEET_6digit.json:
+
+1. Close the scanner completely
+2. Reopen it
+3. Load NEET_6digit.json again
+4. Check the console output for "[EXPORT] Roll grid config" messages
+5. Should say "6 rows x 10 cols"
+
+================================================================================
+
+That's it! Just load the NEET_6digit.json template and you're good to go!
+
+================================================================================

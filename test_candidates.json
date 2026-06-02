@@ -1,0 +1,102 @@
+{
+  "12345": {
+    "roll_no": "12345",
+    "name": "John Doe",
+    "father_name": "Robert Doe",
+    "group": "Science",
+    "section": "A",
+    "contact": "1234567890",
+    "email": "john@example.com",
+    "other_fields": {}
+  },
+  "12346": {
+    "roll_no": "12346",
+    "name": "Jane Smith",
+    "father_name": "Michael Smith",
+    "group": "Science",
+    "section": "A",
+    "contact": "9876543210",
+    "email": "jane@example.com",
+    "other_fields": {}
+  },
+  "12347": {
+    "roll_no": "12347",
+    "name": "Bob Johnson",
+    "father_name": "William Johnson",
+    "group": "Science",
+    "section": "B",
+    "contact": "5551234567",
+    "email": "bob@example.com",
+    "other_fields": {}
+  },
+  "12348": {
+    "roll_no": "12348",
+    "name": "Alice Williams",
+    "father_name": "Thomas Williams",
+    "group": "Commerce",
+    "section": "A",
+    "contact": "5559876543",
+    "email": "alice@example.com",
+    "other_fields": {}
+  },
+  "12349": {
+    "roll_no": "12349",
+    "name": "Charlie Brown",
+    "father_name": "David Brown",
+    "group": "Commerce",
+    "section": "B",
+    "contact": "5555555555",
+    "email": "charlie@example.com",
+    "other_fields": {}
+  },
+  "12350": {
+    "roll_no": "12350",
+    "name": "Diana Davis",
+    "father_name": "Richard Davis",
+    "group": "Arts",
+    "section": "A",
+    "contact": "5551111111",
+    "email": "diana@example.com",
+    "other_fields": {}
+  },
+  "12351": {
+    "roll_no": "12351",
+    "name": "Eve Miller",
+    "father_name": "Joseph Miller",
+    "group": "Arts",
+    "section": "A",
+    "contact": "5552222222",
+    "email": "eve@example.com",
+    "other_fields": {}
+  },
+  "12352": {
+    "roll_no": "12352",
+    "name": "Frank Wilson",
+    "father_name": "Christopher Wilson",
+    "group": "Science",
+    "section": "C",
+    "contact": "5553333333",
+    "email": "frank@example.com",
+    "other_fields": {}
+  },
+  "12353": {
+    "roll_no": "12353",
+    "name": "Grace Moore",
+    "father_name": "Daniel Moore",
+    "group": "Commerce",
+    "section": "C",
+    "contact": "5554444444",
+    "email": "grace@example.com",
+    "other_fields": {}
+  },
+  "12354": {
+    "roll_no": "12354",
+    "name": "Henry Taylor",
+    "father_name": "Matthew Taylor",
+    "group": "Science",
+    "section": "B",
+    "contact": "5556666666",
+    "email": "henry@example.com",
+    "other_fields": {}
+  }
+}

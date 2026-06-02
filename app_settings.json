@@ -1,0 +1,28 @@
+{
+  "last_exam_template": "exam_templates\\NEET_6digit_scanner.json",
+  "last_omr_design": "D:/Downloads/rise poly-apptitude-scanner/NEW DESIGN NOW.json",
+  "last_exam_template_dir": "exam_templates",
+  "last_omr_design_dir": ".",
+  "auto_load_last_template": true,
+  "auto_load_last_design": true,
+  "window_geometry": null,
+  "recent_templates": [
+    "exam_templates\\NEET_6digit_scanner.json",
+    "exam_templates\\NEET_6digit.json",
+    "exam_templates\\aptitude.json",
+    "exam_templates/aptitude.json"
+  ],
+  "recent_designs": [
+    "D:/Downloads/rise poly-apptitude-scanner/NEW DESIGN NOW.json",
+    "D:/Downloads/rise poly-apptitude-scanner/19+160 NEW DESIGN ULTRA_scanner.json",
+    "D:/Downloads/rise poly-apptitude-scanner/19+160 NEW DESIGN ULTRA.json",
+    "D:/Downloads/rise poly-apptitude-scanner/test_phase4_candidates.json",
+    "D:/Downloads/rise poly-apptitude-scanner/today design_scanner.json",
+    "D:/Downloads/rise poly-apptitude-scanner/today design.json",
+    "D:/Downloads/rise poly-apptitude-scanner/today design_scanner_scanner.json",
+    "D:/Downloads/rise poly-apptitude-scanner/NEW NEET -G.json",
+    ".ultra_omr_autosave.json",
+    "C:/Users/ridah/Downloads/rise poly-apptitude-scanner/NEW NEET -G.json"
+  ],
+  "max_recent_items": 10
+}

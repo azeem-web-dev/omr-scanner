@@ -1,0 +1,88 @@
+================================================================================
+                    OCR COORDINATES FIXED!
+                Based on Your Actual OMR Sheet
+================================================================================
+
+PROBLEM IDENTIFIED:
+-------------------
+
+Your OMR sheet has this layout (from top to bottom):
+
+1. Header: "RISE KRISHNA SAI..." + Code 8A          (0-15mm from top)
+2. Roll Number BUBBLE GRID (4 rows x 10 bubbles)    (15-50mm from top)
+3. Name Field: "AZEEM" (handwritten)                 (55-65mm from top)
+4. Roll No Field: (text box)                         (60-70mm from top)
+5. Section, Date, Invigilator fields                 (70-85mm from top)
+6. Answer Bubbles Start                              (90mm+ from top)
+
+OLD (WRONG) COORDINATES:
+------------------------
+name_box_y: 25.0 mm  <-- POINTING AT BUBBLE GRID! (Wrong!)
+name_box_x: 70.0 mm  <-- Too far right
+
+Result: OCR was reading the BUBBLE GRID instead of the handwritten name!
+
+NEW (CORRECT) COORDINATES:
+--------------------------
+name_box_x: 55.0 mm   (moved LEFT to start of name field)
+name_box_y: 57.0 mm   (moved DOWN 32mm to actual name location!)
+name_box_width: 85.0 mm
+name_box_height: 9.0 mm
+
+roll_ocr_box_x: 55.0 mm
+roll_ocr_box_y: 62.0 mm   (positioned at roll number text field)
+roll_ocr_box_width: 60.0 mm
+roll_ocr_box_height: 8.0 mm
+
+WHY THIS FIXES IT:
+------------------
+
+BEFORE:
+  OCR box at Y=25mm --> Points at bubble grid --> Reads bubble numbers
+  Result: Wrong text extracted!
+
+AFTER:
+  OCR box at Y=57mm --> Points at "AZEEM" handwriting --> Reads actual name
+  Result: Correct name extracted!
+
+================================================================================
+
+TEMPLATE UPDATED: exam_templates/aptitude.json
+
+READY TO USE!
+-------------
+
+Now when you scan your sheets:
+
+1. Start scanner: py scanner_v2.py
+2. Load template: exam_templates/aptitude.json
+3. Load answer key
+4. Start scanning
+5. Names will be extracted from the CORRECT location!
+
+Expected result:
+- Name column will show: "AZEEM" (or whatever name is written)
+- No more wrong names!
+
+================================================================================
+
+VERIFICATION (Optional):
+------------------------
+
+To verify the fix worked, save your OMR sheet image as test.jpg and run:
+
+  py fix_ocr_position.py test.jpg
+
+This will show you where the OCR boxes are now pointing (should be at the
+handwritten name "AZEEM", not at the bubble grid).
+
+================================================================================
+
+Status: FIXED!
+Date: 2025-10-15
+Coordinates Updated: Yes
+Template: exam_templates/aptitude.json
+
+Ready to scan! The OCR will now read names from the correct location.
+
+================================================================================

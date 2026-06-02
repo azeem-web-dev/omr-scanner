@@ -1,0 +1,24 @@
+# Smart Scan OMR System v2.0 - Requirements
+# Install with: pip install -r requirements.txt
+
+# Core Dependencies
+PyQt6>=6.4.0
+opencv-python>=4.7.0
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.2.0
+requests>=2.31.0
+
+# Optional: PDF Support
+# Uncomment if you need PDF functionality
+# pdf2image>=1.16.0
+# Note: Also requires poppler to be installed on your system
+# Windows: https://github.com/oschwartz10612/poppler-windows/releases
+# Linux: sudo apt-get install poppler-utils
+# Mac: brew install poppler
+
+# Development Dependencies (optional)
+# pytest>=7.0.0
+# black>=23.0.0
+# pylint>=2.17.0
+# mypy>=1.0.0

@@ -1,0 +1,54 @@
+{
+  "name": "GAYATRI NEET 6-Digit (Manual Fix)",
+  "total_questions": 180,
+  "marks_correct": 4.0,
+  "marks_wrong": -1.0,
+  "marks_skipped": 0.0,
+  "sections": [
+    {
+      "name": "Physics",
+      "start_question": 1,
+      "end_question": 45,
+      "color": "#0066cc"
+    },
+    {
+      "name": "Chemistry",
+      "start_question": 46,
+      "end_question": 90,
+      "color": "#cc0066"
+    },
+    {
+      "name": "Biology - Botany",
+      "start_question": 91,
+      "end_question": 135,
+      "color": "#00cc66"
+    },
+    {
+      "name": "Biology - Zoology",
+      "start_question": 136,
+      "end_question": 180,
+      "color": "#cc6600"
+    }
+  ],
+  "answer_key": [],
+  "enable_ocr_boxes": false,
+  "name_box_label": "Name:",
+  "name_box_x": 70.0,
+  "name_box_y": 25.0,
+  "name_box_width": 90.0,
+  "name_box_height": 8.0,
+  "roll_ocr_box_label": "Roll No:",
+  "roll_ocr_box_x": 70.0,
+  "roll_ocr_box_y": 35.0,
+  "roll_ocr_box_width": 40.0,
+  "roll_ocr_box_height": 8.0,
+  "roll_grid_x": 5.0,
+  "roll_grid_y": 10.0,
+  "roll_grid_width": 79.25,
+  "roll_grid_height": 43.8,
+  "roll_grid_rows": 6,
+  "roll_grid_cols": 10,
+  "roll_bubble_size": 2.3,
+  "roll_bubble_spacing_h": 6.25,
+  "roll_bubble_spacing_v": 6.0
+}

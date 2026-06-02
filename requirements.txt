@@ -1,0 +1,44 @@
+# Smart Scan OMR System v2.0 - Requirements
+# Install with: pip install -r requirements.txt
+
+# ===== CORE DEPENDENCIES (Required) =====
+PyQt6>=6.4.0
+opencv-python>=4.7.0
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.2.0
+Pillow>=9.0.0
+cryptography>=40.0.0
+
+# ===== ANALYTICS & REPORTS (Required) =====
+reportlab>=4.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# ===== STUDENT PORTAL (Optional - Web-based result viewing) =====
+# Uncomment these lines to enable the student portal feature
+# fastapi>=0.100.0
+# uvicorn[standard]>=0.23.0
+# requests>=2.31.0
+# python-multipart>=0.0.6
+
+# ===== OCR HANDWRITING RECOGNITION (Optional - Name/Roll detection) =====
+# Uncomment these lines to enable OCR handwriting recognition
+# WARNING: Large download (~500MB for models on first run)
+# easyocr>=1.7.0
+# torch>=2.0.0
+# torchvision>=0.15.0
+
+# ===== PDF SUPPORT (Optional - Scan PDFs directly) =====
+# Uncomment if you need PDF functionality
+# pdf2image>=1.16.0
+# Note: Also requires poppler to be installed on your system
+# Windows: https://github.com/oschwartz10612/poppler-windows/releases
+# Linux: sudo apt-get install poppler-utils
+# Mac: brew install poppler
+
+# ===== DEVELOPMENT DEPENDENCIES (Optional) =====
+# pytest>=7.0.0
+# black>=23.0.0
+# pylint>=2.17.0
+# mypy>=1.0.0

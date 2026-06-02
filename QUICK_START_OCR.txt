@@ -1,0 +1,183 @@
+================================================================================
+              OCR NAME EXTRACTION - QUICK START GUIDE
+              Names in Results Table - READY TO USE
+================================================================================
+
+STATUS: ✅ FULLY OPERATIONAL
+
+WHAT WAS FIXED:
+---------------
+✅ EasyOCR installed (v1.7.2)
+✅ OCR enabled in exam template (aptitude.json)
+✅ Name column added to results table
+✅ Diagnostic tools created
+✅ Complete documentation written
+
+================================================================================
+
+HOW TO USE (3 SIMPLE STEPS):
+-----------------------------
+
+STEP 1: Start Scanner
+  > py scanner_v2.py
+
+STEP 2: Load Your Template
+  - Settings → Load Exam Template
+  - Select: exam_templates/aptitude.json
+  - (OCR is already enabled in this template)
+
+STEP 3: Scan Normally
+  - Load answer key
+  - Add scanned images
+  - Click "Start Scanning"
+  - ✨ Names appear automatically in "Name" column!
+
+================================================================================
+
+IF NAMES STILL SHOW "N/A":
+---------------------------
+
+REASON #1: OMR sheets don't have name boxes
+  SOLUTION: Generate new sheets with name boxes
+    > py enhanced_omr_designer.py
+    • Enable OCR Boxes tab
+    • Generate PDF
+    • Print new sheets
+
+REASON #2: Students didn't write their names
+  SOLUTION: Make sure name box is filled with handwriting
+
+REASON #3: OCR box position incorrect
+  SOLUTION: Test with diagnostic tool
+    > py ocr_diagnostic_tool.py
+    • Enter path to a scanned sheet
+    • Check saved *_name_roi.jpg file
+    • Adjust coordinates in enhanced_omr_designer.py
+
+REASON #4: Poor image quality or handwriting
+  SOLUTION:
+    • Scan at 150-300 DPI (not 72 DPI)
+    • Use BLOCK LETTERS (not cursive)
+    • Write with dark ink (black/blue)
+    • Good lighting when scanning
+
+================================================================================
+
+DIAGNOSTIC TOOLS:
+-----------------
+
+1. Test OCR System:
+   > py ocr_diagnostic_tool.py
+   Shows: Installation status, extraction test, debug images
+
+2. Enable OCR in Templates:
+   > py enable_ocr_boxes.py
+   Automatically enables OCR in all exam templates
+
+3. Review OCR Results:
+   In scanner app: Tools → Review OCR Results (Ctrl+R)
+   Shows: All extracted names with confidence scores
+
+================================================================================
+
+DOCUMENTATION:
+--------------
+
+For detailed help, see:
+  • OCR_SETUP_COMPLETE_GUIDE.md - Complete troubleshooting guide
+  • OCR_FIX_SUMMARY.md - Summary of all fixes
+  • NAME_COLUMN_ADDED.md - Name column implementation details
+
+================================================================================
+
+RESULTS TABLE FORMAT:
+---------------------
+
+Your results now show:
+
+╔════╦══════════╦═══════════════╦═════════════╦═════════╦═══════╦═════════╗
+║ #  ║ Roll No  ║ Name          ║ Total Score ║ Correct ║ Wrong ║ Skipped ║
+╠════╬══════════╬═══════════════╬═════════════╬═════════╬═══════╬═════════╣
+║ 1  ║ 1234     ║ John Smith    ║ 145.00      ║ 145     ║ 5     ║ 10      ║
+║ 2  ║ 5678     ║ Mary Johnson  ║ 138.50      ║ 139     ║ 8     ║ 13      ║
+╚════╩══════════╩═══════════════╩═════════════╩═════════╩═══════╩═════════╝
+
+Name column shows:
+  • Student name (if extracted successfully)
+  • "N/A" in gray (if not extracted or unavailable)
+
+================================================================================
+
+SYSTEM VERIFICATION:
+--------------------
+
+Quick test to verify OCR is working:
+
+> py -c "from ocr_engine import get_ocr_engine; print('OCR Ready:', get_ocr_engine().is_available())"
+
+Expected output: OCR Ready: True
+
+If you see "OCR Ready: True" → Everything is working!
+
+================================================================================
+
+OCR BOX COORDINATES (Current Settings):
+---------------------------------------
+
+In exam_templates/aptitude.json:
+
+Name Box:
+  Position: 70mm from left, 25mm from top
+  Size: 90mm wide × 8mm tall
+  Label: "Name:"
+
+Roll Number Box (OCR backup):
+  Position: 70mm from left, 35mm from top
+  Size: 40mm wide × 8mm tall
+  Label: "Roll No:"
+
+Note: These coordinates are for standard A4 size (210mm × 297mm)
+
+To adjust positions:
+  > py enhanced_omr_designer.py
+  (OCR Boxes tab → Adjust coordinates → Save)
+
+================================================================================
+
+BEST PRACTICES:
+---------------
+
+✅ Test with 1 sample sheet first
+✅ Instruct students: Write in BLOCK LETTERS
+✅ Use dark ink (black/blue)
+✅ Scan at 150-300 DPI
+✅ Check confidence scores in OCR Review Dialog
+✅ Manually correct low-confidence detections (<50%)
+
+================================================================================
+
+NEED HELP?
+----------
+
+1. Run diagnostic tool:
+   > py ocr_diagnostic_tool.py
+
+2. Check documentation:
+   - OCR_SETUP_COMPLETE_GUIDE.md (complete troubleshooting)
+
+3. View extracted ROI images:
+   - *_name_roi.jpg (shows what OCR sees)
+   - *_roll_roi.jpg (for roll number)
+
+4. Test OCR on a specific sheet:
+   - Load image in diagnostic tool
+   - Check confidence scores
+   - Adjust coordinates if needed
+
+================================================================================
+
+✅ READY TO USE - START SCANNING NOW!
+
+Your next scan will automatically extract and display student names! 🎉
+
+================================================================================

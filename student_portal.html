@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - View Your Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .search-section {
+            margin-bottom: 30px;
+        }
+
+        .search-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .result-header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .result-header .exam-info {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .score-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .score-card.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .score-card.success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+        }
+
+        .score-card .label {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .score-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .section-scores {
+            margin-top: 30px;
+        }
+
+        .section-scores h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .section-item {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-item .section-name {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .section-item .section-score {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #667eea;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #c33;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .rank-badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            opacity: 0.8;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .score-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎓 Student Portal</h1>
+            <p>View Your Exam Results</p>
+        </div>
+
+        <!-- Search Card -->
+        <div class="card search-section">
+            <h2>Enter Your Details</h2>
+
+            <div class="input-group">
+                <label for="examSelect">Select Exam:</label>
+                <select id="examSelect">
+                    <option value="">Loading exams...</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="rollNumber">Roll Number:</label>
+                <input type="text" id="rollNumber" placeholder="Enter your roll number" maxlength="20">
+            </div>
+
+            <button class="btn" id="searchBtn" onclick="searchResult()">View My Result</button>
+
+            <div class="error-message" id="errorMessage"></div>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Loading your result...</p>
+            </div>
+        </div>
+
+        <!-- Result Card -->
+        <div class="card result-section" id="resultSection">
+            <div class="result-header">
+                <h2 id="studentRoll">Roll Number: -</h2>
+                <div class="exam-info">
+                    <p id="examName">Exam Name</p>
+                    <p id="examDate">Date: -</p>
+                    <span class="rank-badge" id="rankBadge" style="display: none;">Rank: -</span>
+                </div>
+            </div>
+
+            <div class="score-grid">
+                <div class="score-card primary">
+                    <div class="label">Total Score</div>
+                    <div class="value" id="totalScore">-</div>
+                    <div class="label" id="maxScore">Out of -</div>
+                </div>
+
+                <div class="score-card success">
+                    <div class="label">Percentage</div>
+                    <div class="value" id="percentage">-</div>
+                    <div class="label">%</div>
+                </div>
+
+                <div class="score-card">
+                    <div class="label">✅ Correct</div>
+                    <div class="value" id="correctCount">-</div>
+                </div>
+
+                <div class="score-card">
+                    <div class="label">❌ Incorrect</div>
+                    <div class="value" id="incorrectCount">-</div>
+                </div>
+
+                <div class="score-card">
+                    <div class="label">⏭️ Skipped</div>
+                    <div class="value" id="skippedCount">-</div>
+                </div>
+
+                <div class="score-card">
+                    <div class="label">📝 Total Questions</div>
+                    <div class="value" id="totalQuestions">-</div>
+                </div>
+            </div>
+
+            <div class="section-scores" id="sectionScores" style="display: none;">
+                <h3>📊 Section-wise Scores</h3>
+                <div id="sectionList"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Rise Krishna Sai Polytechnic</p>
+            <p>Smart Scan OMR System</p>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:8000/api/v1';
+
+        // Load exams on page load
+        window.addEventListener('DOMContentLoaded', loadExams);
+
+        async function loadExams() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/exams`);
+                const exams = await response.json();
+
+                const examSelect = document.getElementById('examSelect');
+                examSelect.innerHTML = '<option value="">-- Select an exam --</option>';
+
+                exams.forEach(exam => {
+                    const option = document.createElement('option');
+                    option.value = exam.exam_id;
+                    option.textContent = `${exam.exam_name} (${exam.exam_date})`;
+                    examSelect.appendChild(option);
+                });
+
+                // Auto-select latest exam
+                if (exams.length > 0) {
+                    examSelect.value = exams[0].exam_id;
+                }
+
+            } catch (error) {
+                document.getElementById('examSelect').innerHTML = '<option value="">Error loading exams</option>';
+                console.error('Error loading exams:', error);
+            }
+        }
+
+        async function searchResult() {
+            const examId = document.getElementById('examSelect').value;
+            const rollNumber = document.getElementById('rollNumber').value.trim();
+
+            // Validation
+            if (!examId) {
+                showError('Please select an exam');
+                return;
+            }
+
+            if (!rollNumber) {
+                showError('Please enter your roll number');
+                return;
+            }
+
+            // Hide previous results and errors
+            hideError();
+            document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('searchBtn').disabled = true;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/result`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        roll_number: rollNumber,
+                        exam_id: parseInt(examId)
+                    })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Result not found');
+                }
+
+                const result = await response.json();
+                displayResult(result);
+
+            } catch (error) {
+                showError(error.message);
+                console.error('Error fetching result:', error);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('searchBtn').disabled = false;
+            }
+        }
+
+        function displayResult(result) {
+            // Update result section
+            document.getElementById('studentRoll').textContent = `Roll Number: ${result.roll_number}`;
+            document.getElementById('examName').textContent = result.exam_name;
+            document.getElementById('examDate').textContent = `Date: ${result.exam_date}`;
+
+            // Rank badge
+            if (result.rank) {
+                document.getElementById('rankBadge').textContent = `Rank: ${result.rank}`;
+                document.getElementById('rankBadge').style.display = 'inline-block';
+            } else {
+                document.getElementById('rankBadge').style.display = 'none';
+            }
+
+            // Scores
+            document.getElementById('totalScore').textContent = result.total_score.toFixed(2);
+            document.getElementById('maxScore').textContent = `Out of ${result.max_score}`;
+            document.getElementById('percentage').textContent = result.percentage.toFixed(2);
+            document.getElementById('correctCount').textContent = result.correct_count;
+            document.getElementById('incorrectCount').textContent = result.incorrect_count;
+            document.getElementById('skippedCount').textContent = result.skipped_count;
+            document.getElementById('totalQuestions').textContent = result.total_questions;
+
+            // Section scores
+            if (result.section_scores && Object.keys(result.section_scores).length > 0) {
+                const sectionList = document.getElementById('sectionList');
+                sectionList.innerHTML = '';
+
+                for (const [sectionName, sectionScore] of Object.entries(result.section_scores)) {
+                    const sectionDiv = document.createElement('div');
+                    sectionDiv.className = 'section-item';
+                    sectionDiv.innerHTML = `
+                        <span class="section-name">${sectionName}</span>
+                        <span class="section-score">${sectionScore.toFixed(2)}</span>
+                    `;
+                    sectionList.appendChild(sectionDiv);
+                }
+
+                document.getElementById('sectionScores').style.display = 'block';
+            } else {
+                document.getElementById('sectionScores').style.display = 'none';
+            }
+
+            // Show result section
+            document.getElementById('resultSection').style.display = 'block';
+
+            // Scroll to results
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function hideError() {
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('rollNumber').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchResult();
+            }
+        });
+    </script>
+</body>
+</html>
